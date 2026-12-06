@@ -1,0 +1,51 @@
+====================================================================
+TRIO DA CONFUSÃO — Versão HTML, CSS e JavaScript Convencional
+Pronta para GitHub Pages (SEM React, SEM JSX, SEM Vite, SEM Node.js)
+====================================================================
+
+1) COMO PUBLICAR NO GITHUB PAGES (sem erro 404)
+--------------------------------------------------------------------
+1. Extraia este arquivo ZIP no seu computador.
+2. Abra o seu repositório no GitHub (ex.: curancat.github.io).
+3. Envie TODOS os arquivos e pastas diretamente para a RAIZ da branch "main":
+   - index.html
+   - .nojekyll   (arquivo vazio; se o sistema esconder, crie pelo GitHub em Add file -> Create new file)
+   - database.rules.json
+   - css/style.css
+   - js/app.js, js/audio.js, js/config.js, js/data.js, js/modals.js, js/store.js, js/utils.js
+   - images/  (7 imagens PNG)
+   - audio/   (3 trilhas ambiente .wav: cabra-ambiente.wav, galo-ambiente.wav, borboleta-ambiente.wav)
+4. No repositório do GitHub, vá em:
+   Settings -> Pages -> Source: "Deploy from a branch" -> Branch: "main" / "(root)" -> Save.
+5. Aguarde ~1 minuto e recarregue o link com Ctrl + Shift + R.
+
+2) CONFIGURAÇÃO RÁPIDA NO FIREBASE (projeto vlog-8a75f)
+--------------------------------------------------------------------
+- Authentication -> Sign-in method: ative "E-mail/senha".
+- Authentication -> Settings -> Authorized domains: adicione "curancat.github.io".
+- Realtime Database -> Regras: cole o conteúdo de "database.rules.json" e clique em Publicar.
+- Para cadastrar os 3 admins (litlegot, abrax e psique):
+  Abra o site -> clique em "Acesso admin" -> aba "Primeiro acesso" -> informe e-mail,
+  senha e a chave secreta da equipe (SECRET_KEY).
+- Depois do primeiro login, abra "Painel Admin -> Firebase" e clique em
+  "Enviar dados iniciais p/ Firebase" para sincronizar os posts e perfis.
+
+3) SOM DE FUNDO
+--------------------------------------------------------------------
+- Já vem com 3 trilhas ambiente suaves em loop dentro da pasta "audio/":
+  * cabra-ambiente.wav     (Cabra — Estúdio Grafite)
+  * galo-ambiente.wav      (Galo — Noite Cobalto)
+  * borboleta-ambiente.wav (Borboleta — Synth Violeta)
+- Você pode trocar qualquer faixa de duas formas:
+  a) Substituindo o arquivo .wav dentro da pasta "audio/" (mantendo o mesmo nome), OU
+  b) Colando um link direto (.mp3, .ogg ou .wav) em "Painel Admin -> Geral e Som".
+- Obs.: navegadores modernos bloqueiam som automático sem interação, então o visitante
+  ativa clicando no botão de som (a escolha e o volume ficam salvos no navegador).
+
+4) SEGURANÇA (IMPORTANTE)
+--------------------------------------------------------------------
+- Visitantes anônimos NÃO conseguem postar nem acessar o Painel Admin.
+- A SECRET_KEY da equipe NÃO fica em texto puro no código (apenas o hash SHA-256 em js/config.js).
+- Como as chaves foram compartilhadas em chat, recomenda-se manter o repositório privado
+  ou gerar novas chaves no Firebase / ImgBB / GIPHY quando o blog for para uso definitivo.
+====================================================================

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="cabra">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090A0D" id="meta-theme-color" />
+    <meta
+      name="description"
+      content="Trio da Confusão — Blog coletivo administrado por litlegot, abrax e psique. Três comunidades, três temas escuros e comentários em tempo real."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Cpath d='M5 21C10 21 12 11 16 11C20 11 22 21 27 21' fill='none' stroke='%23E2E8F0' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M5 16C10 11.5 15 20.5 20 16C23 13.5 25 12.5 27 13' fill='none' stroke='%23F97316' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M5 12C11 15 14 23 19.5 20.5C23 19 25 16 27 16' fill='none' stroke='%23A855F7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Trio da Confusão — Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Linha sutil das 3 cores dos temas no topo -->
+    <div class="trio-accent-line top-bar-line" aria-hidden="true"></div>
+
+    <!-- Container principal renderizado pelo JavaScript convencional (sem JSX / sem build) -->
+    <div id="app">
+      <div class="boot-loader">
+        <div class="boot-spinner"></div>
+        <p>Carregando Trio da Confusão…</p>
+      </div>
+    </div>
+
+    <!-- Camada de popups / modais -->
+    <div id="modal-root" aria-live="polite"></div>
+
+    <!-- Camada de lightbox de imagens -->
+    <div id="lightbox-root"></div>
+
+    <!-- Camada de notificações (toasts) -->
+    <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Elemento de áudio ambiente (som de fundo) -->
+    <audio id="bg-audio" loop preload="none" playsinline></audio>
+
+    <noscript>
+      <div class="noscript-box">
+        <h1>Trio da Confusão</h1>
+        <p>Ative o JavaScript no navegador para visualizar o blog, os temas e os comentários.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

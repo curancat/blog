@@ -1,0 +1,54 @@
+{
+  "rules": {
+    "blogConfig": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "adminProfiles": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "posts": {
+      ".read": true,
+      ".write": "auth != null",
+      "$postId": {
+        "likesCount": {
+          ".write": true,
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "commentsCount": {
+          ".write": true,
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        }
+      }
+    },
+    "postLikes": {
+      ".read": true,
+      "$postId": {
+        "$visitorId": {
+          ".write": true
+        }
+      }
+    },
+    "comments": {
+      ".read": true,
+      "$postId": {
+        "$commentId": {
+          ".write": "auth != null || !data.exists() || data.child('isAdmin').val() !== true"
+        }
+      }
+    },
+    "anonProfiles": {
+      ".read": true,
+      "$visitorId": {
+        ".write": true
+      }
+    }
+  }
+}
